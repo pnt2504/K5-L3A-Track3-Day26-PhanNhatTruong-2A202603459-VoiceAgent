@@ -34,7 +34,9 @@ def build_stt(cfg: AgentConfig):
         return WhisperSTTService(
             device="cpu",
             compute_type="int8",
-            settings=WhisperSTTService.Settings(model=model, language=_language(cfg.language)),
+            settings=WhisperSTTService.Settings(
+                model=model, language=_language(cfg.language), no_speech_prob=0.8
+            ),
         )
     if cfg.stt_provider == "openai":
         from pipecat.services.openai.stt import OpenAISTTService

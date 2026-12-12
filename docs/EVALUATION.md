@@ -8,6 +8,8 @@ Một lỗi đáng chú ý: “thủ đô của Nhật Bản” bị nhận nh�
 
 Thử riêng audio tổng hợp: Piper đọc câu “Xin chào, bài lab cần bao nhiêu câu hỏi đánh giá?”; Faster Whisper small nhận dạng “Xin chào, bài lạp cần bao nhiêu câu hỏi đánh xá!”. Đây là thử nghiệm STT/TTS đơn lẻ với audio tổng hợp, không phải kết quả end-to-end hay số đo tuning bằng micro.
 
+Video thử nghiệm ngày 12/12: giao diện ghi nhận câu hỏi thời tiết và bot từ chối vì không có tài liệu (khoảng giây 50–58); câu hỏi “bao giờ nộp” được trả lời là 23 giờ 59 phút ngày làm lab, coach có thể gia hạn tối đa 48 giờ (khoảng giây 75–83). Giao diện cũng ghi nhận sự kiện `botInterrupted` khoảng giây 16. Video có track âm thanh; chưa kiểm chứng chất lượng âm thanh từ bản kiểm tra này. Những quan sát này không thay thế bộ đánh giá đầy đủ bên dưới.
+
 ## 2. Kết quả giọng nói
 
 Chưa thực hiện: hỏi đủ các câu bằng micro, dùng cấu hình được chọn sau tuning và ghi kết quả thật từ transcript `logs/transcript-*.jsonl`. Với câu ngoài phạm vi, đánh giá là đúng nếu bot từ chối; không đoán nội dung hoặc số liệu.
