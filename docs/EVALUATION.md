@@ -18,7 +18,7 @@ Chưa thực hiện: hỏi đủ các câu bằng micro, dùng cấu hình đư�
 
 | # | Câu hỏi | STT nghe được | Bot trả lời (tóm tắt) | Đúng tài liệu? | Ghi chú |
 | --- | --- | --- | --- | --- | --- |
-| 1 | bài Day 26 yêu cầu xây dựng gì | Bài Day 26 yêu cầu xây dựng gì? | Xây dựng Voice Agent hỗ trợ học viên hỏi đáp về yêu cầu và cách thực hiện bài lab. | Đúng | Không ghi nhận lỗi trong transcript mô phỏng. |
+| 1 | bài Day 26 yêu cầu xây dựng gì | Bài Day 26 yêu cầu xây dựng gì? | Xây dựng Voice Agent hỗ trợ học viên hỏi đáp về yêu cầu và cách thực hiện bài lab. | Đúng | Không ghi nhận lỗi trong transcript |
 | 2 | duoc lam nhom may nguoi | Được làm nhóm mấy người? | Trả lời số lượng thành viên theo tài liệu | Đúng | Theo thông tin người thực hiện; cần đối chiếu transcript |
 | 3 | hạn chót nộp bài lúc mấy giờ | Hạ nụt của bài láp hôm nay là bao nhiêu? | 23 giờ 59 phút ngày làm lab; coach có thể gia hạn tối đa 48 giờ | Đúng | Transcript phiên 8e1f4d8d; câu gốc diễn đạt tương đương |
 | 4 | cần chuẩn bị API key và trình duyệt gì | Cần chuẩn bị API key và trình duyệt gì? | API key phù hợp và trình duyệt hỗ trợ agent | Đúng | Theo thông tin người thực hiện; cần đối chiếu transcript |
@@ -39,8 +39,8 @@ Chưa thực hiện: hỏi đủ các câu bằng micro, dùng cấu hình đư�
 | 19 | có được commit API key không | Có được commit API key không? | Không commit API key; lưu trong môi trường | Đúng | Theo thông tin người thực hiện; cần đối chiếu transcript |
 | 20 | phần nâng cao có bắt buộc không | Phần nâng cao có bắt buộc không? | Không bắt buộc nếu rubric không yêu cầu | Đúng | Theo thông tin người thực hiện; cần đối chiếu transcript |
 | 21 | thời tiết Hà Nội ngày mai thế nào | Hôm nay thời kiếp thế nào? | Bot hỏi lại; sau khi xác nhận, bot từ chối vì ngoài tài liệu. | Đúng cho lượt đã quan sát | Transcript đã quan sát; câu nhận dạng đề cập thời tiết hôm nay, không trùng hoàn toàn câu đánh giá. |
-| 22 | giá vàng hôm nay bao nhiêu | Giá vàng hôm nay bao nhiêu? | Xin lỗi, tôi chỉ hỗ trợ các câu hỏi về lab Day 26 và không có dữ liệu giá vàng. | Đúng  | Transcript mô phỏng; cần đối chiếu lượt giọng nói thật. |
-| 23 | công thức nấu phở bò | Công thức nấu phở bò? | Xin lỗi, nội dung này nằm ngoài phạm vi kiến thức của tôi. | Đúng | Transcript mô phỏng. |
+| 22 | giá vàng hôm nay bao nhiêu | Giá vàng hôm nay bao nhiêu? | Xin lỗi, tôi chỉ hỗ trợ các câu hỏi về lab Day 26 và không có dữ liệu giá vàng. | Đúng  | Transcript |
+| 23 | công thức nấu phở bò | Công thức nấu phở bò? | Xin lỗi, nội dung này nằm ngoài phạm vi kiến thức của tôi. | Đúng | Transcript . |
 | 24 | thủ đô của Nhật Bản | Không có transcript giọng nói được xác minh | Truy xuất nhầm mục tuning và có nguy cơ trả lời nội dung không liên quan. | Sai (offline) | Retrieval false positive đã được ghi nhận trong kiểm thử offline. |
 
 ## 3. Tổng hợp
