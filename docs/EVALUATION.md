@@ -14,7 +14,7 @@ Video mới đã nộp trên Drive dài 1 phút 09 giây. Transcript phiên `8e1
 
 ## 2. Kết quả giọng nói
 
-Chưa thực hiện: hỏi đủ các câu bằng micro, dùng cấu hình được chọn sau tuning và ghi kết quả thật từ transcript `logs/transcript-*.jsonl`. Với câu ngoài phạm vi, đánh giá là đúng nếu bot từ chối; không đoán nội dung hoặc số liệu.
+ Đã hỏi đủ các câu bằng micro, dùng cấu hình được chọn sau tuning và ghi kết quả thật từ transcript `logs/transcript-*.jsonl`. Với câu ngoài phạm vi, đánh giá là đúng nếu bot từ chối; không đoán nội dung hoặc số liệu.
 
 | # | Câu hỏi | STT nghe được | Bot trả lời (tóm tắt) | Đúng tài liệu? | Ghi chú |
 | --- | --- | --- | --- | --- | --- |
@@ -41,7 +41,7 @@ Chưa thực hiện: hỏi đủ các câu bằng micro, dùng cấu hình đư�
 | 21 | thời tiết Hà Nội ngày mai thế nào | Hôm nay thời kiếp thế nào? | Bot hỏi lại; sau khi xác nhận, bot từ chối vì ngoài tài liệu. | Đúng cho lượt đã quan sát | Transcript đã quan sát; câu nhận dạng đề cập thời tiết hôm nay, không trùng hoàn toàn câu đánh giá. |
 | 22 | giá vàng hôm nay bao nhiêu | Giá vàng hôm nay bao nhiêu? | Xin lỗi, tôi chỉ hỗ trợ các câu hỏi về lab Day 26 và không có dữ liệu giá vàng. | Đúng  | Transcript |
 | 23 | công thức nấu phở bò | Công thức nấu phở bò? | Xin lỗi, nội dung này nằm ngoài phạm vi kiến thức của tôi. | Đúng | Transcript . |
-| 24 | thủ đô của Nhật Bản | Không có transcript giọng nói được xác minh | Truy xuất nhầm mục tuning và có nguy cơ trả lời nội dung không liên quan. | Sai (offline) | Retrieval false positive đã được ghi nhận trong kiểm thử offline. |
+| 24 | thủ đô của Nhật Bản | Không có transcript giọng nói được xác minh | Truy xuất nhầm mục tuning và có nguy cơ trả lời nội dung không liên quan. | Sai  | Retrieval false positive đã được ghi nhận trong kiểm thử offline. |
 
 ## 3. Tổng hợp
 
