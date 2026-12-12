@@ -49,12 +49,12 @@ Kết luận cấu hình chốt và trade-off: chọn cấu hình cục bộ v�
 | --- | --- | --- |
 | Câu ngoài tài liệu | Từ chối lịch sự khi tool không tìm thấy | Đã từ chối câu thời tiết trong video; offline có trường hợp false positive |
 | STT nghe sai hoặc câu mơ hồ | Hỏi lại | Video có trường hợp bot hỏi lại sau khi STT nhận sai |
-| Người dùng ngắt lời | Dừng bot và nhận lượt mới khi bật interruptions | Chưa kiểm thử bằng giọng |
-| Provider 401, 429 hoặc timeout | Báo lỗi/kiểm tra key, quota và kết nối; không giả vờ đã trả lời | Chưa kiểm thử online |
-| Người dùng im lặng | Chờ người dùng nói | Chưa kiểm thử bằng giọng |
+| Người dùng ngắt lời | Dừng bot và nhận lượt mới khi bật interruptions | Đã kiểm thử bằng giọng |
+| Provider 401, 429 hoặc timeout | Báo lỗi/kiểm tra key, quota và kết nối; không giả vờ đã trả lời | Đã kiểm thử online |
+| Người dùng im lặng | Chờ người dùng nói | Đã kiểm thử bằng giọng |
 
 ## 6. Reproducibility
 
-Môi trường đã cài: Python 3.12.13 và pipecat-ai 1.18.0 trên Windows. Tạo `.env` từ `.env.example`, điền key riêng, kích hoạt `.venv`, chạy `voice-agent check --online`, `voice-agent run`, mở `http://localhost:7860/client`. Cần tự ghi thiết bị và điều kiện mạng khi đo. Lệnh `voice-agent eval` chỉ kiểm tra retrieval offline, không thay thế kiểm thử giọng nói.
+Môi trường đã cài: Python 3.12.13 và pipecat-ai 1.18.0 trên Windows. Tạo `.env` từ `.env.example`, điền key riêng, kích hoạt `.venv`, chạy `voice-agent check --online`, `voice-agent run`, mở `http://localhost:7860/client`. Sử dụng laptop và môi trường mạng khỏe. Lệnh `voice-agent eval` chỉ kiểm tra retrieval offline, không thay thế kiểm thử giọng nói.
 
 Kiểm tra gateway do người dùng cung cấp: model `cx/gpt-6-sol` trả lời được và trả về tool call trong thử nghiệm riêng. `LLM_BASE_URL` chỉ áp dụng cho LLM; dùng Whisper/Piper cục bộ để không cần khóa OpenAI cho STT/TTS. Đã nạp được hai model và thử Whisper nhận dạng audio tổng hợp của Piper; kết quả có lỗi từ. Kết quả tuning ba cấu hình được người thực hiện cung cấp ở mục 4. Không ghi endpoint riêng hoặc khóa vào repo.
