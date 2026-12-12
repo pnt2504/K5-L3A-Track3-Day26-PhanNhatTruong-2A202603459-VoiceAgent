@@ -10,6 +10,8 @@ Thử riêng audio tổng hợp: Piper đọc câu “Xin chào, bài lab cần 
 
 Video thử nghiệm ngày 12/12: giao diện ghi nhận câu hỏi thời tiết và bot từ chối vì không có tài liệu (khoảng giây 50–58); câu hỏi “bao giờ nộp” được trả lời là 23 giờ 59 phút ngày làm lab, coach có thể gia hạn tối đa 48 giờ (khoảng giây 75–83). Giao diện cũng ghi nhận sự kiện `botInterrupted` khoảng giây 16. Video có track âm thanh; chưa kiểm chứng chất lượng âm thanh từ bản kiểm tra này. Những quan sát này không thay thế bộ đánh giá đầy đủ bên dưới.
 
+Video mới đã nộp trên Drive dài 1 phút 09 giây. Transcript phiên `8e1f4d8d` ghi nhận STT nghe “Hôm nay thời kiếp thế nào?”, bot hỏi lại, người dùng xác nhận rồi bot từ chối đúng phạm vi. STT cũng nghe “Hạ nụt của bài láp hôm nay là bao nhiêu?”; bot trả lời đúng hạn nộp theo tài liệu. Đây là hai tình huống quan sát được, chưa phải đánh giá đầy đủ. Trên giao diện có sự kiện ngắt lời nhưng chưa xác minh bằng âm thanh rằng người dùng ngắt khi bot đang phát tiếng.
+
 ## 2. Kết quả giọng nói
 
 Chưa thực hiện: hỏi đủ các câu bằng micro, dùng cấu hình được chọn sau tuning và ghi kết quả thật từ transcript `logs/transcript-*.jsonl`. Với câu ngoài phạm vi, đánh giá là đúng nếu bot từ chối; không đoán nội dung hoặc số liệu.
