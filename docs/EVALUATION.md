@@ -56,4 +56,4 @@ Chưa thực hiện: hỏi đủ các câu bằng micro, dùng cấu hình đư�
 ## 4. Phân tích lỗi
 
 - Retrieval offline: nhầm “thủ đô của Nhật Bản” với mục tuning do bỏ dấu và trùng từ “thủ/thử”. Cần kiểm thử thêm các câu ngoài phạm vi và đánh giá cải tiến trước khi thay ngưỡng hoặc thuật toán.
-- STT, prompt, TTS và khả năng ngắt lời: chưa có dữ liệu chạy giọng nói, cần ghi ít nhất ba lỗi đáng chú ý hoặc ghi rõ không quan sát thấy sau khi thử thật.
+- STT nhận sai một số từ trong video; agent đã hỏi lại ở một lượt và vẫn tìm đúng thông tin hạn nộp ở lượt khác. Cần tiếp tục ghi lỗi prompt, TTS và ngắt lời khi kiểm thử đủ bộ câu hỏi.
