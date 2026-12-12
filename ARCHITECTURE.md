@@ -32,16 +32,16 @@ Không commit `.env`, API key, file ghi âm hay log phiên. Transcript có thể
 
 Đo latency từ lúc người nói kết thúc câu đến khi nghe âm thanh đầu tiên của bot. Thử mỗi cấu hình với cùng ít nhất 5 câu; khởi động lại agent sau mỗi lần sửa `.env`.
 
-Các giá trị cho ba cấu hình cục bộ là kết quả đo do người thực hiện cung cấp, mỗi cấu hình thử 5 lượt.
+Các giá trị trong bảng là kết quả đo do người thực hiện cung cấp, mỗi cấu hình thử 5 lượt.
 
 | # | Thay đổi so với baseline | Latency TB (s) | Số lần bị cắt lời | Đúng / tổng | Nhận xét |
 | --- | --- | ---: | ---: | ---: | --- |
-| 0 | Baseline (`.env.example`) | Chưa đo | Chưa đo | Chưa đo | Chưa chạy baseline OpenAI |
+| 0 | Baseline OpenAI (`.env.example`) | 2,3 | 0/5 | 4/5 | Số đo do người thực hiện cung cấp. |
 | 1 | Whisper/Piper cục bộ; VAD_STOP_SECS=0.2 | 2,1 | 2/5 | 3/5 | Phản hồi nhanh nhưng dễ kết thúc lượt quá sớm khi người dùng ngập ngừng. |
 | 2 | Whisper/Piper cục bộ; VAD_STOP_SECS=0.6 | 2,5 | 0/5 | 4/5 | Tốc độ tương đối tốt, nhận dạng ổn định hơn, ít bị cắt câu. |
 | 3 | Whisper/Piper cục bộ; VAD_STOP_SECS=1.0 | 2,9 | 0/5 | 4/5 | Ít cắt lời nhưng chờ lâu hơn trước khi bắt đầu trả lời. |
 
-Kết luận cấu hình chốt và trade-off: chọn `VAD_STOP_SECS=0.6`. Trong 5 lượt thử, latency trung bình là 2,5 giây, bot không cắt lời và trả lời đúng 4/5 câu. So với cấu hình 1.0, thời gian phản hồi trung bình ngắn hơn 0,4 giây với cùng số lần cắt lời và số câu đúng.
+Kết luận cấu hình chốt và trade-off: chọn cấu hình cục bộ với `VAD_STOP_SECS=0.6`. Trong 5 lượt thử, latency trung bình là 2,5 giây, bot không cắt lời và trả lời đúng 4/5 câu. So với cấu hình cục bộ 1.0, thời gian phản hồi trung bình ngắn hơn 0,4 giây với cùng số lần cắt lời và số câu đúng. Baseline OpenAI đạt 2,3 giây và cùng kết quả 0/5 lần cắt lời, 4/5 câu đúng; cấu hình cục bộ được chọn để không cần API trả phí cho STT/TTS.
 
 ## 5. Failure policy
 
