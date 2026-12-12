@@ -20,6 +20,8 @@ Loa   ← SmallWebRTC ← TTS ← LLM
 | VAD | Silero, stop 0.2 giây, confidence 0.7; cho phép ngắt lời | Baseline để thử nghiệm hội thoại |
 | Knowledge | 20 mục từ tài liệu bài lab; top-k 3, ngưỡng 0.2 | Kiến thức có nguồn trong repo, dễ kiểm tra |
 
+**Cấu hình cục bộ đang thử:** STT Faster Whisper `small` chạy CPU int8, LLM `cx/gpt-6-sol` qua gateway tương thích OpenAI, TTS Piper `vi_VN-vais1000-medium` chạy CPU. Cần cài `.[local-speech]`; các model cục bộ đặt ở `models/` và được Git bỏ qua. VieNeu có sẵn trong Python khác nhưng lần thử `turbo_gpu` thất bại vì PyTorch không tương thích, nên chưa sử dụng.
+
 Đây là cấu hình ban đầu, chưa có cơ sở chọn là tốt nhất cho đến khi đo thực tế.
 
 ## 3. Grounding và bảo mật
@@ -54,4 +56,4 @@ Kết luận lựa chọn: chưa thể kết luận trước khi có số đo. C
 
 Môi trường đã cài: Python 3.12.13 và pipecat-ai 1.18.0 trên Windows. Tạo `.env` từ `.env.example`, điền key riêng, kích hoạt `.venv`, chạy `voice-agent check --online`, `voice-agent run`, mở `http://localhost:7860/client`. Cần tự ghi thiết bị và điều kiện mạng khi đo. Lệnh `voice-agent eval` chỉ kiểm tra retrieval offline, không thay thế kiểm thử giọng nói.
 
-Kiểm tra gateway do người dùng cung cấp: model `cx/gpt-6-sol` trả lời được và trả về tool call trong thử nghiệm riêng. Tuy nhiên `LLM_BASE_URL` chỉ áp dụng cho LLM; STT và TTS trong pipeline vẫn gọi OpenAI trực tiếp, nơi khóa gateway bị từ chối HTTP 401. Do đó việc kiểm tra gateway thành công không chứng minh pipeline giọng nói hoạt động; cần thông tin xác thực STT/TTS hợp lệ và kiểm thử lại. Không ghi endpoint riêng hoặc khóa vào repo.
+Kiểm tra gateway do người dùng cung cấp: model `cx/gpt-6-sol` trả lời được và trả về tool call trong thử nghiệm riêng. `LLM_BASE_URL` chỉ áp dụng cho LLM; dùng Whisper/Piper cục bộ để không cần khóa OpenAI cho STT/TTS. Đã nạp được hai model và thử Whisper nhận dạng audio tổng hợp của Piper; kết quả có lỗi từ. Chưa kiểm thử end-to-end với micro hay đo tuning. Không ghi endpoint riêng hoặc khóa vào repo.

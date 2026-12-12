@@ -6,6 +6,8 @@ Chạy `voice-agent eval` với KB_MIN_SCORE=0.2: **Retrieval accuracy: 96% (23/
 
 Một lỗi đáng chú ý: “thủ đô của Nhật Bản” bị nhận nhầm là mục tuning (điểm 0.36); bộ tìm kiếm bỏ dấu nên “thủ” và “thử” trùng nhau. Đây là false positive ngoài phạm vi; cần cân nhắc cải tiến retrieval và đo lại trên bộ câu hỏi độc lập trước khi triển khai. Không có bằng chứng agent sẽ từ chối câu này.
 
+Thử riêng audio tổng hợp: Piper đọc câu “Xin chào, bài lab cần bao nhiêu câu hỏi đánh giá?”; Faster Whisper small nhận dạng “Xin chào, bài lạp cần bao nhiêu câu hỏi đánh xá!”. Đây là thử nghiệm STT/TTS đơn lẻ với audio tổng hợp, không phải kết quả end-to-end hay số đo tuning bằng micro.
+
 ## 2. Kết quả giọng nói
 
 Chưa thực hiện: hỏi đủ các câu bằng micro, dùng cấu hình được chọn sau tuning và ghi kết quả thật từ transcript `logs/transcript-*.jsonl`. Với câu ngoài phạm vi, đánh giá là đúng nếu bot từ chối; không đoán nội dung hoặc số liệu.

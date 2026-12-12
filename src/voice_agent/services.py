@@ -24,6 +24,18 @@ def _drop_empty(**kwargs: Any) -> dict[str, Any]:
 
 def build_stt(cfg: AgentConfig):
     model = cfg.model_for("stt")
+    if cfg.stt_provider == "whisper":
+        from pipecat.services.whisper.stt import WhisperSTTService
+
+        from .config import PROJECT_ROOT
+
+        local_model = PROJECT_ROOT / "models" / "whisper-small"
+        model = str(local_model) if model == "small" and local_model.is_dir() else model
+        return WhisperSTTService(
+            device="cpu",
+            compute_type="int8",
+            settings=WhisperSTTService.Settings(model=model, language=_language(cfg.language)),
+        )
     if cfg.stt_provider == "openai":
         from pipecat.services.openai.stt import OpenAISTTService
 
@@ -71,6 +83,15 @@ def build_llm(cfg: AgentConfig, system_instruction: str):
 
 def build_tts(cfg: AgentConfig):
     model = cfg.model_for("tts")
+    if cfg.tts_provider == "piper":
+        from pipecat.services.piper.tts import PiperTTSService
+
+        from .config import PROJECT_ROOT
+
+        return PiperTTSService(
+            download_dir=PROJECT_ROOT / "models" / "piper",
+            settings=PiperTTSService.Settings(voice=cfg.tts_voice),
+        )
     if cfg.tts_provider == "openai":
         from pipecat.services.openai.tts import OpenAIRealtimeTTSService
 

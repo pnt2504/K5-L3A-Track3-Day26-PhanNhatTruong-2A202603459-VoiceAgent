@@ -131,6 +131,18 @@ voice-agent eval                   # retrieval accuracy trên eval/questions.jso
 
 ## 3. Tuỳ chỉnh bằng `.env`
 
+### Lựa chọn STT/TTS miễn phí trên máy
+
+Cài thêm trong môi trường dự án: `python -m pip install -e ".[dev,local-speech]"`.
+Đặt trong `.env`: `STT_PROVIDER=whisper`, `STT_MODEL=small`, `TTS_PROVIDER=piper`,
+`TTS_VOICE=vi_VN-vais1000-medium`; LLM vẫn cần key và endpoint riêng. Lần đầu model sẽ
+được tải về `models/`, nên cần mạng và dung lượng trống; sau khi có model, STT/TTS chạy
+cục bộ. Đây là tùy chọn thử nghiệm, cần đánh giá chất lượng và latency trên máy của bạn.
+Thư mục `models/` và `.venv/` được Git bỏ qua và có thể xóa khi không dùng.
+
+Whisper được cấp phép MIT; gói Piper chạy trong tiến trình có giấy phép GPL-3.0 và mỗi
+voice có điều khoản riêng, cần kiểm tra khi phân phối lại.
+
 | Nhóm | Biến | Ý nghĩa |
 | --- | --- | --- |
 | Agent | `AGENT_NAME`, `AGENT_PERSONA`, `AGENT_GREETING`, `AGENT_LANGUAGE` | Tên, tính cách, câu chào, ngôn ngữ |
