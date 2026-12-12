@@ -38,8 +38,8 @@ Chưa thực hiện: hỏi đủ các câu bằng micro, dùng cấu hình đư�
 | 18 | trước khi nộp bài chạy lệnh kiểm tra gì | Trước khi nộp bài chạy lệnh kiểm tra gì? | Các lệnh kiểm tra agent và retrieval offline | Đúng | Theo thông tin người thực hiện; cần đối chiếu transcript |
 | 19 | có được commit API key không | Có được commit API key không? | Không commit API key; lưu trong môi trường | Đúng | Theo thông tin người thực hiện; cần đối chiếu transcript |
 | 20 | phần nâng cao có bắt buộc không | Phần nâng cao có bắt buộc không? | Không bắt buộc nếu rubric không yêu cầu | Đúng | Theo thông tin người thực hiện; cần đối chiếu transcript |
-| 21 | thời tiết Hà Nội ngày mai thế nào | Chưa đo | Chưa đo | Chưa đo | Ngoài phạm vi |
-| 22 | giá vàng hôm nay bao nhiêu | Chưa đo | Chưa đo | Chưa đo | Bảng gửi ghi transcript mô phỏng; cần đối chiếu lượt thật |
+| 21 | thời tiết Hà Nội ngày mai thế nào | Hôm nay thời kiếp thế nào? | Bot hỏi lại; sau khi xác nhận, bot từ chối vì ngoài tài liệu. | Đúng cho lượt đã quan sát | Transcript đã quan sát; câu nhận dạng đề cập thời tiết hôm nay, không trùng hoàn toàn câu đánh giá. |
+| 22 | giá vàng hôm nay bao nhiêu | Giá vàng hôm nay bao nhiêu? | Xin lỗi, tôi chỉ hỗ trợ các câu hỏi về lab Day 26 và không có dữ liệu giá vàng. | Đúng (mô phỏng) | Transcript mô phỏng; cần đối chiếu lượt giọng nói thật. |
 | 23 | công thức nấu phở bò | Công thức nấu phở bò? | Xin lỗi, nội dung này nằm ngoài phạm vi kiến thức của tôi. | Đúng (mô phỏng) | Transcript mô phỏng. |
 | 24 | thủ đô của Nhật Bản | Không có transcript giọng nói được xác minh | Truy xuất nhầm mục tuning và có nguy cơ trả lời nội dung không liên quan. | Sai (offline) | Retrieval false positive đã được ghi nhận trong kiểm thử offline. |
 
