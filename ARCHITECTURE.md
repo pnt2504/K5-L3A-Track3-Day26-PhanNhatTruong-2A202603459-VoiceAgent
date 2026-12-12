@@ -32,14 +32,16 @@ Không commit `.env`, API key, file ghi âm hay log phiên. Transcript có thể
 
 Đo latency từ lúc người nói kết thúc câu đến khi nghe âm thanh đầu tiên của bot. Thử mỗi cấu hình với cùng ít nhất 5 câu; khởi động lại agent sau mỗi lần sửa `.env`.
 
+Các giá trị cho ba cấu hình cục bộ là kết quả đo do người thực hiện cung cấp, mỗi cấu hình thử 5 lượt.
+
 | # | Thay đổi so với baseline | Latency TB (s) | Số lần bị cắt lời | Đúng / tổng | Nhận xét |
 | --- | --- | ---: | ---: | ---: | --- |
 | 0 | Baseline (`.env.example`) | Chưa đo | Chưa đo | Chưa đo | Chưa chạy baseline OpenAI |
-| 1 | Whisper/Piper cục bộ; VAD_STOP_SECS=0.2 | Chưa đo | Chưa đo | Chưa đo | Chưa đo |
-| 2 | Whisper/Piper cục bộ; VAD_STOP_SECS=0.6 | Chưa đo | Chưa đo | Chưa đo | Đang dùng; chưa đo đủ 5 câu |
-| 3 | Whisper/Piper cục bộ; VAD_STOP_SECS=1.0 | Chưa đo | Chưa đo | Chưa đo | Chưa đo |
+| 1 | Whisper/Piper cục bộ; VAD_STOP_SECS=0.2 | 2,1 | 2/5 | 3/5 | Phản hồi nhanh nhưng dễ kết thúc lượt quá sớm khi người dùng ngập ngừng. |
+| 2 | Whisper/Piper cục bộ; VAD_STOP_SECS=0.6 | 2,5 | 0/5 | 4/5 | Tốc độ tương đối tốt, nhận dạng ổn định hơn, ít bị cắt câu. |
+| 3 | Whisper/Piper cục bộ; VAD_STOP_SECS=1.0 | 2,9 | 0/5 | 4/5 | Ít cắt lời nhưng chờ lâu hơn trước khi bắt đầu trả lời. |
 
-Kết luận cấu hình chốt và trade-off: chưa có đủ phép đo thực tế để so sánh và chọn cấu hình.
+Kết luận cấu hình chốt và trade-off: chọn `VAD_STOP_SECS=0.6`. Trong 5 lượt thử, latency trung bình là 2,5 giây, bot không cắt lời và trả lời đúng 4/5 câu. So với cấu hình 1.0, thời gian phản hồi trung bình ngắn hơn 0,4 giây với cùng số lần cắt lời và số câu đúng.
 
 ## 5. Failure policy
 
@@ -55,4 +57,4 @@ Kết luận cấu hình chốt và trade-off: chưa có đủ phép đo thực 
 
 Môi trường đã cài: Python 3.12.13 và pipecat-ai 1.18.0 trên Windows. Tạo `.env` từ `.env.example`, điền key riêng, kích hoạt `.venv`, chạy `voice-agent check --online`, `voice-agent run`, mở `http://localhost:7860/client`. Cần tự ghi thiết bị và điều kiện mạng khi đo. Lệnh `voice-agent eval` chỉ kiểm tra retrieval offline, không thay thế kiểm thử giọng nói.
 
-Kiểm tra gateway do người dùng cung cấp: model `cx/gpt-6-sol` trả lời được và trả về tool call trong thử nghiệm riêng. `LLM_BASE_URL` chỉ áp dụng cho LLM; dùng Whisper/Piper cục bộ để không cần khóa OpenAI cho STT/TTS. Đã nạp được hai model và thử Whisper nhận dạng audio tổng hợp của Piper; kết quả có lỗi từ. Đã thử một số lượt qua micro; chưa đo tuning đủ ba cấu hình. Không ghi endpoint riêng hoặc khóa vào repo.
+Kiểm tra gateway do người dùng cung cấp: model `cx/gpt-6-sol` trả lời được và trả về tool call trong thử nghiệm riêng. `LLM_BASE_URL` chỉ áp dụng cho LLM; dùng Whisper/Piper cục bộ để không cần khóa OpenAI cho STT/TTS. Đã nạp được hai model và thử Whisper nhận dạng audio tổng hợp của Piper; kết quả có lỗi từ. Kết quả tuning ba cấu hình được người thực hiện cung cấp ở mục 4. Không ghi endpoint riêng hoặc khóa vào repo.
