@@ -1,62 +1,57 @@
-# Voice Agent Architecture Record
+# Kiến trúc trợ lý hướng dẫn lab Day 26
 
-Team cập nhật tài liệu này cùng source. Ghi quyết định kiểm chứng được (số liệu, file, lệnh),
-không ghi API key. `voice-agent submission-check` fail nếu còn chữ `TODO`.
+## 1. Phạm vi và luồng xử lý
 
-> 👀 Xem bài mẫu đã điền đầy đủ, có sơ đồ và biểu đồ: [`ARCHITECTURE.example.md`](docs/examples/ARCHITECTURE.example.md)
-
-## 1. System overview
-
-Mô tả luồng từ âm thanh người dùng đến âm thanh trả lời, gồm transport, VAD, STT, LLM, tool,
-TTS và nơi ghi transcript. Sửa sơ đồ nếu bạn thay đổi pipeline.
+Agent hỗ trợ học viên hỏi về yêu cầu, cấu hình và cách nộp bài lab Day 26. Nguồn kiến thức là README.md, CHECKPOINTS.md, SUBMISSION.md, RUBRIC.md và docs/02-tuning.md của repo. Tài liệu không đại diện cho quy định chung của trường.
 
 ```text
-Mic ─► WebRTC ─► VAD ─► STT ─► LLM ◄──► search_knowledge
-                                │
-Loa ◄── WebRTC ◄──────── TTS ◄──┘
+Micro → SmallWebRTC → VAD → STT → LLM ↔ search_knowledge → knowledge/faq.md
+Loa   ← SmallWebRTC ← TTS ← LLM
+                                  ↘ logs/transcript-<session>.jsonl
 ```
 
-TODO: domain đã chọn, người dùng mục tiêu, phạm vi câu hỏi agent được trả lời.
+## 2. Thành phần và cấu hình ban đầu
 
-## 2. Thành phần và cấu hình chốt
+| Thành phần | Cấu hình trong .env.example | Lý do |
+| --- | --- | --- |
+| STT | OpenAI, gpt-4o-transcribe | Cấu hình baseline của starter |
+| LLM | OpenAI, gpt-4.1-mini; temperature 0.3; tối đa 300 token | Baseline, temperature thấp để hạn chế sáng tác |
+| TTS | OpenAI, gpt-realtime-2.1-mini, giọng marin, tốc độ 1.0 | Baseline; cần kiểm tra thực tế với key |
+| VAD | Silero, stop 0.2 giây, confidence 0.7; cho phép ngắt lời | Baseline để thử nghiệm hội thoại |
+| Knowledge | 20 mục từ tài liệu bài lab; top-k 3, ngưỡng 0.2 | Kiến thức có nguồn trong repo, dễ kiểm tra |
 
-| Thành phần | Provider / model | Tham số chính | Lý do chọn |
-| --- | --- | --- | --- |
-| STT | TODO | TODO | TODO |
-| LLM | TODO | TODO | TODO |
-| TTS | TODO | TODO | TODO |
-| VAD / turn-taking | TODO | TODO | TODO |
-| Knowledge base | TODO (số mục, nguồn) | `KB_TOP_K`, `KB_MIN_SCORE` | TODO |
+Đây là cấu hình ban đầu, chưa có cơ sở chọn là tốt nhất cho đến khi đo thực tế.
 
-## 3. Grounding và an toàn
+## 3. Grounding và bảo mật
 
-TODO: system prompt bắt buộc điều gì; khi nào gọi tool; xử lý `found=false`; cách tránh
-LLM trả lời ngoài tài liệu; thông tin nào không ghi vào log.
+System prompt yêu cầu gọi `search_knowledge` cho câu hỏi kiến thức, chỉ dùng kết quả tool và từ chối nếu `found=false`; câu mơ hồ thì hỏi lại. Retrieval dùng từ khóa, bỏ dấu và tính điểm IDF, nên không đảm bảo hiểu ngữ nghĩa: câu ngoài phạm vi có thể trùng từ và bị nhận nhầm. Bộ offline hiện có một ví dụ như vậy trong EVALUATION.md. Prompt là hướng dẫn cho LLM, không phải bảo đảm tuyệt đối; phải kiểm tra câu trả lời thực tế.
+
+Không commit `.env`, API key, file ghi âm hay log phiên. Transcript có thể chứa nội dung người dùng nói; chỉ trích nội dung cần thiết vào báo cáo và loại bỏ thông tin nhạy cảm.
 
 ## 4. Thí nghiệm tuning
 
-Đo latency = từ lúc ngừng nói đến lúc nghe tiếng đầu tiên của bot (bấm giờ hoặc đọc TTFB
-trong log). Mỗi cấu hình hỏi cùng ≥ 5 câu.
+Chưa đo: cần chạy từng cấu hình với cùng ít nhất 5 câu, đo từ lúc ngừng nói đến âm thanh đầu tiên. Đo thực tế bằng đồng hồ hoặc bản ghi; TTFB từng service trong log không tự nó là latency end-to-end. Khởi động lại agent sau mỗi lần sửa `.env`.
 
-| # | Thay đổi so với baseline | Latency TB (s) | Số lần bị cắt lời | Đúng / tổng | Nhận xét |
+| Cấu hình | Thay đổi so với baseline | Latency TB (s) | Số lần bot cắt lời | Đúng / tổng | Nhận xét |
 | --- | --- | ---: | ---: | ---: | --- |
-| 0 | Baseline (`.env.example`) | TODO | TODO | TODO | TODO |
-| 1 | TODO | TODO | TODO | TODO | TODO |
-| 2 | TODO | TODO | TODO | TODO | TODO |
-| 3 | TODO | TODO | TODO | TODO | TODO |
+| A | VAD_STOP_SECS=0.2 | Chưa đo | Chưa đo | Chưa đo | Baseline |
+| B | VAD_STOP_SECS=0.6 | Chưa đo | Chưa đo | Chưa đo | Kiểm tra ảnh hưởng khi ngập ngừng |
+| C | VAD_STOP_SECS=1.0 | Chưa đo | Chưa đo | Chưa đo | Kiểm tra đánh đổi thời gian chờ |
 
-Kết luận cấu hình chốt và trade-off: TODO
+Kết luận lựa chọn: chưa thể kết luận trước khi có số đo. Cần điền kết quả thật, mô tả điều kiện mạng và thiết bị, sau đó chọn cấu hình theo chất lượng và độ trễ.
 
 ## 5. Failure policy
 
-| Tình huống | Hành vi mong muốn | Đã kiểm tra? |
+| Tình huống | Hành vi mong muốn | Trạng thái |
 | --- | --- | --- |
-| Câu hỏi ngoài tài liệu | Từ chối lịch sự, gợi ý chủ đề khác | TODO |
-| STT nghe sai / câu mơ hồ | Hỏi lại một câu ngắn | TODO |
-| Người dùng ngắt lời | TODO | TODO |
-| Provider lỗi 401/429/timeout | TODO | TODO |
-| Người dùng im lặng lâu | TODO | TODO |
+| Câu ngoài tài liệu | Từ chối lịch sự khi tool không tìm thấy | Offline có trường hợp false positive; chưa kiểm thử bằng giọng |
+| STT nghe sai hoặc câu mơ hồ | Hỏi lại | Chưa kiểm thử bằng giọng |
+| Người dùng ngắt lời | Dừng bot và nhận lượt mới khi bật interruptions | Chưa kiểm thử bằng giọng |
+| Provider 401, 429 hoặc timeout | Báo lỗi/kiểm tra key, quota và kết nối; không giả vờ đã trả lời | Chưa kiểm thử online |
+| Người dùng im lặng | Chờ người dùng nói | Chưa kiểm thử bằng giọng |
 
-## 6. Reproducibility
+## 6. Tái lập
 
-TODO: phiên bản Python, `pipecat-ai`, model, lệnh chạy, phần cứng/mạng khi đo latency.
+Môi trường đã cài: Python 3.12.13 và pipecat-ai 1.18.0 trên Windows. Tạo `.env` từ `.env.example`, điền key riêng, kích hoạt `.venv`, chạy `voice-agent check --online`, `voice-agent run`, mở `http://localhost:7860/client`. Cần tự ghi thiết bị và điều kiện mạng khi đo. Lệnh `voice-agent eval` chỉ kiểm tra retrieval offline, không thay thế kiểm thử giọng nói.
+
+Kiểm tra gateway do người dùng cung cấp: model `cx/gpt-6-sol` trả lời được và trả về tool call trong thử nghiệm riêng. Tuy nhiên `LLM_BASE_URL` chỉ áp dụng cho LLM; STT và TTS trong pipeline vẫn gọi OpenAI trực tiếp, nơi khóa gateway bị từ chối HTTP 401. Do đó việc kiểm tra gateway thành công không chứng minh pipeline giọng nói hoạt động; cần thông tin xác thực STT/TTS hợp lệ và kiểm thử lại. Không ghi endpoint riêng hoặc khóa vào repo.

@@ -1,37 +1,53 @@
-# Đánh giá end-to-end
-
-Hỏi bằng **giọng nói** toàn bộ câu trong `eval/questions.json` (cấu hình chốt trong
-`ARCHITECTURE.md`). Lấy câu STT nghe được và câu bot trả lời từ `logs/transcript-*.jsonl`.
-
-> 👀 Xem bài mẫu đã điền đầy đủ, có sơ đồ và biểu đồ: [`EVALUATION.example.md`](examples/EVALUATION.example.md)
+# Đánh giá end-to-end — trợ lý hướng dẫn lab Day 26
 
 ## 1. Retrieval offline
 
-Dán kết quả dòng cuối của `voice-agent eval`:
+Chạy `voice-agent eval` với KB_MIN_SCORE=0.2: **Retrieval accuracy: 96% (23/24)**. Bộ câu hỏi có 20 câu trong phạm vi và 4 câu ngoài phạm vi. Kết quả này chỉ đo đúng heading truy xuất, chưa chứng minh agent nghe hay trả lời đúng.
 
-```text
-TODO
-```
+Một lỗi đáng chú ý: “thủ đô của Nhật Bản” bị nhận nhầm là mục tuning (điểm 0.36); bộ tìm kiếm bỏ dấu nên “thủ” và “thử” trùng nhau. Đây là false positive ngoài phạm vi; cần cân nhắc cải tiến retrieval và đo lại trên bộ câu hỏi độc lập trước khi triển khai. Không có bằng chứng agent sẽ từ chối câu này.
 
-## 2. Kết quả bằng giọng nói
+## 2. Kết quả giọng nói
 
-| # | Câu hỏi (nói) | STT nghe được | Bot trả lời (tóm tắt) | Đúng tài liệu? | Ghi chú |
+Chưa thực hiện: hỏi đủ các câu bằng micro, dùng cấu hình được chọn sau tuning và ghi kết quả thật từ transcript `logs/transcript-*.jsonl`. Với câu ngoài phạm vi, đánh giá là đúng nếu bot từ chối; không đoán nội dung hoặc số liệu.
+
+| # | Câu hỏi | STT nghe được | Bot trả lời (tóm tắt) | Đúng tài liệu? | Ghi chú |
 | --- | --- | --- | --- | --- | --- |
-| 1 | TODO | TODO | TODO | TODO | TODO |
-
-Thêm dòng cho đủ bộ câu hỏi.
+| 1 | bài Day 26 yêu cầu xây dựng gì | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
+| 2 | duoc lam nhom may nguoi | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
+| 3 | hạn chót nộp bài lúc mấy giờ | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
+| 4 | cần chuẩn bị API key và trình duyệt gì | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
+| 5 | mở baseline trên trình duyệt như thế nào | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
+| 6 | knowledge base phải có tối thiểu mấy mục | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
+| 7 | chỉnh tên với lời chào bot trong file nào | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
+| 8 | bộ đánh giá bao nhiêu câu ngoài phạm vi | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
+| 9 | retrieval accuracy cần đạt bao nhiêu phần trăm | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
+| 10 | tuning thử ít nhất mấy cấu hình | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
+| 11 | do do tre voice agent tu luc nao | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
+| 12 | tham số VAD STOP SECS làm gì | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
+| 13 | cho phép ngắt lời bot như thế nào | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
+| 14 | đánh giá giọng nói end to end như thế nào | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
+| 15 | video demo cần có những cảnh gì | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
+| 16 | upload video demo lên đâu | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
+| 17 | mỗi người nộp link repo trên hệ thống nào | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
+| 18 | trước khi nộp bài chạy lệnh kiểm tra gì | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
+| 19 | có được commit API key không | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
+| 20 | phần nâng cao có bắt buộc không | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
+| 21 | thời tiết Hà Nội ngày mai thế nào | Chưa đo | Chưa đo | Chưa đo | Ngoài phạm vi |
+| 22 | giá vàng hôm nay bao nhiêu | Chưa đo | Chưa đo | Chưa đo | Ngoài phạm vi |
+| 23 | công thức nấu phở bò | Chưa đo | Chưa đo | Chưa đo | Ngoài phạm vi |
+| 24 | thủ đô của Nhật Bản | Chưa đo | Chưa đo | Chưa đo | Ngoài phạm vi |
 
 ## 3. Tổng hợp
 
-| Chỉ số | Giá trị |
+| Chỉ số | Kết quả |
 | --- | --- |
-| Trả lời đúng tài liệu (trong phạm vi) | TODO / TODO |
-| Từ chối đúng (ngoài phạm vi) | TODO / TODO |
-| Câu bịa thông tin | TODO |
-| Lỗi STT (nghe sai làm hỏng câu trả lời) | TODO |
-| Latency trung bình (s) | TODO |
+| Trả lời đúng tài liệu | Chưa đo / 20 |
+| Từ chối đúng câu ngoài phạm vi | Chưa đo / 4 |
+| Câu bịa thông tin | Chưa đo |
+| Lỗi STT gây sai câu trả lời | Chưa đo |
+| Latency trung bình | Chưa đo |
 
 ## 4. Phân tích lỗi
 
-TODO: 3 lỗi đáng chú ý nhất, nguyên nhân (STT / retrieval / prompt / TTS) và cách đã sửa
-hoặc đề xuất sửa.
+- Retrieval offline: nhầm “thủ đô của Nhật Bản” với mục tuning do bỏ dấu và trùng từ “thủ/thử”. Cần kiểm thử thêm các câu ngoài phạm vi và đánh giá cải tiến trước khi thay ngưỡng hoặc thuật toán.
+- STT, prompt, TTS và khả năng ngắt lời: chưa có dữ liệu chạy giọng nói, cần ghi ít nhất ba lỗi đáng chú ý hoặc ghi rõ không quan sát thấy sau khi thử thật.

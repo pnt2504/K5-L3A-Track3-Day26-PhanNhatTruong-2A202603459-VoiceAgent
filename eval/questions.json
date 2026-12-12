@@ -1,12 +1,98 @@
 [
-  {"question": "voice agent là cái gì vậy", "expect": "Voice agent là gì?"},
-  {"question": "pipeline cascade hoạt động ra sao", "expect": "Pipeline cascade STT LLM TTS hoạt động như thế nào?"},
-  {"question": "STT là gì", "expect": "Speech-to-Text STT là gì?"},
-  {"question": "tổng hợp giọng nói text to speech", "expect": "Text-to-Speech TTS là gì?"},
-  {"question": "VAD dùng để làm gì", "expect": "VAD phát hiện giọng nói là gì?"},
-  {"question": "do tre cua voice agent", "expect": "Độ trễ latency trong voice agent là gì?"},
-  {"question": "cách giảm độ trễ cho bot", "expect": "Làm sao để giảm độ trễ?"},
-  {"question": "ngắt lời bot khi nó đang nói", "expect": "Barge-in hay ngắt lời là gì?"},
-  {"question": "giá vàng hôm nay bao nhiêu", "expect": null},
-  {"question": "thời tiết Hà Nội ngày mai", "expect": null}
+  {
+    "question": "bài Day 26 yêu cầu xây dựng gì",
+    "expect": "Mục tiêu bài lab Day 26 là gì?"
+  },
+  {
+    "question": "duoc lam nhom may nguoi",
+    "expect": "Làm bài cá nhân hay theo nhóm?"
+  },
+  {
+    "question": "hạn chót nộp bài lúc mấy giờ",
+    "expect": "Thời lượng và hạn nộp bài lab?"
+  },
+  {
+    "question": "cần chuẩn bị API key và trình duyệt gì",
+    "expect": "Cần chuẩn bị gì để chạy voice agent?"
+  },
+  {
+    "question": "mở baseline trên trình duyệt như thế nào",
+    "expect": "Chạy baseline và kết nối trình duyệt thế nào?"
+  },
+  {
+    "question": "knowledge base phải có tối thiểu mấy mục",
+    "expect": "Knowledge base cần bao nhiêu mục?"
+  },
+  {
+    "question": "chỉnh tên với lời chào bot trong file nào",
+    "expect": "Đổi tên và lời chào của agent ở đâu?"
+  },
+  {
+    "question": "bộ đánh giá bao nhiêu câu ngoài phạm vi",
+    "expect": "Bộ câu hỏi đánh giá cần bao nhiêu câu?"
+  },
+  {
+    "question": "retrieval accuracy cần đạt bao nhiêu phần trăm",
+    "expect": "Độ chính xác retrieval tối thiểu bao nhiêu?"
+  },
+  {
+    "question": "tuning thử ít nhất mấy cấu hình",
+    "expect": "Tuning phải thử bao nhiêu cấu hình?"
+  },
+  {
+    "question": "do do tre voice agent tu luc nao",
+    "expect": "Độ trễ voice agent được đo thế nào?"
+  },
+  {
+    "question": "tham số VAD STOP SECS làm gì",
+    "expect": "VAD STOP SECS ảnh hưởng gì?"
+  },
+  {
+    "question": "cho phép ngắt lời bot như thế nào",
+    "expect": "Bật ngắt lời bot bằng cách nào?"
+  },
+  {
+    "question": "đánh giá giọng nói end to end như thế nào",
+    "expect": "Kiểm thử giọng nói end to end ra sao?"
+  },
+  {
+    "question": "video demo cần có những cảnh gì",
+    "expect": "Video demo cần những tình huống nào?"
+  },
+  {
+    "question": "upload video demo lên đâu",
+    "expect": "Đưa video demo lên đâu?"
+  },
+  {
+    "question": "mỗi người nộp link repo trên hệ thống nào",
+    "expect": "Mỗi cá nhân nộp link repo ở đâu?"
+  },
+  {
+    "question": "trước khi nộp bài chạy lệnh kiểm tra gì",
+    "expect": "Kiểm tra bài trước khi nộp bằng lệnh nào?"
+  },
+  {
+    "question": "có được commit API key không",
+    "expect": "Có được commit API key và transcript không?"
+  },
+  {
+    "question": "phần nâng cao có bắt buộc không",
+    "expect": "Phần nâng cao có bắt buộc không?"
+  },
+  {
+    "question": "thời tiết Hà Nội ngày mai thế nào",
+    "expect": null
+  },
+  {
+    "question": "giá vàng hôm nay bao nhiêu",
+    "expect": null
+  },
+  {
+    "question": "công thức nấu phở bò",
+    "expect": null
+  },
+  {
+    "question": "thủ đô của Nhật Bản",
+    "expect": null
+  }
 ]
