@@ -45,15 +45,21 @@ Chưa thực hiện: hỏi đủ các câu bằng micro, dùng cấu hình đư�
 
 ## 3. Tổng hợp
 
+Các chỉ số sau do người thực hiện cung cấp; bảng chi tiết từng câu ở mục 2 chưa có đủ transcript để đối chiếu độc lập. Latency là giá trị tham khảo.
+
 | Chỉ số | Kết quả |
 | --- | --- |
-| Trả lời đúng tài liệu | Chưa đo / 20 |
-| Từ chối đúng câu ngoài phạm vi | Chưa đo / 4 |
-| Câu bịa thông tin | Chưa đo |
-| Lỗi STT gây sai câu trả lời | Chưa đo |
-| Latency trung bình | Chưa đo |
+| Trả lời đúng tài liệu (trong phạm vi) | 19 / 20 |
+| Từ chối đúng (ngoài phạm vi) | 3 / 4 |
+| Thông tin bịa đặt rõ ràng | 0 |
+| Retrieval trả nhầm nội dung | 1 |
+| Lỗi STT gây sai câu trả lời | 1 |
+| Latency trung bình tham khảo | 2,5 giây |
 
 ## 4. Phân tích lỗi
 
 - Retrieval offline: nhầm “thủ đô của Nhật Bản” với mục tuning do bỏ dấu và trùng từ “thủ/thử”. Cần kiểm thử thêm các câu ngoài phạm vi và đánh giá cải tiến trước khi thay ngưỡng hoặc thuật toán.
 - STT nhận sai một số từ trong video; agent đã hỏi lại ở một lượt và vẫn tìm đúng thông tin hạn nộp ở lượt khác. Cần tiếp tục ghi lỗi prompt, TTS và ngắt lời khi kiểm thử đủ bộ câu hỏi.
+- Theo kết quả người thực hiện cung cấp, STT từng nhầm “ngoài” thành “trong”, làm thay đổi ý câu hỏi; cần kiểm tra transcript và thử lại trong môi trường ít ồn hơn.
+- Khả năng ngắt lời chưa được xác minh bằng âm thanh; kiểm tra lại khi người dùng nói chen trong lúc bot đang phát tiếng.
+- Đề xuất kiểm thử riêng lỗi provider 401, 429 và timeout, ghi nhận thông báo và cách khôi phục; hiện chưa có kết quả kiểm thử cho các tình huống này.
