@@ -18,30 +18,30 @@ Chưa thực hiện: hỏi đủ các câu bằng micro, dùng cấu hình đư�
 
 | # | Câu hỏi | STT nghe được | Bot trả lời (tóm tắt) | Đúng tài liệu? | Ghi chú |
 | --- | --- | --- | --- | --- | --- |
-| 1 | bài Day 26 yêu cầu xây dựng gì | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
-| 2 | duoc lam nhom may nguoi | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
-| 3 | hạn chót nộp bài lúc mấy giờ | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
-| 4 | cần chuẩn bị API key và trình duyệt gì | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
-| 5 | mở baseline trên trình duyệt như thế nào | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
-| 6 | knowledge base phải có tối thiểu mấy mục | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
-| 7 | chỉnh tên với lời chào bot trong file nào | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
-| 8 | bộ đánh giá bao nhiêu câu ngoài phạm vi | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
-| 9 | retrieval accuracy cần đạt bao nhiêu phần trăm | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
-| 10 | tuning thử ít nhất mấy cấu hình | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
-| 11 | do do tre voice agent tu luc nao | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
-| 12 | tham số VAD STOP SECS làm gì | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
-| 13 | cho phép ngắt lời bot như thế nào | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
-| 14 | đánh giá giọng nói end to end như thế nào | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
-| 15 | video demo cần có những cảnh gì | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
-| 16 | upload video demo lên đâu | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
-| 17 | mỗi người nộp link repo trên hệ thống nào | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
-| 18 | trước khi nộp bài chạy lệnh kiểm tra gì | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
-| 19 | có được commit API key không | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
-| 20 | phần nâng cao có bắt buộc không | Chưa đo | Chưa đo | Chưa đo | Trong phạm vi |
+| 1 | bài Day 26 yêu cầu xây dựng gì | Chưa đo | Chưa đo | Chưa đo | Bảng gửi ghi transcript mô phỏng; cần đối chiếu lượt thật |
+| 2 | duoc lam nhom may nguoi | Được làm nhóm mấy người? | Trả lời số lượng thành viên theo tài liệu | Đúng | Theo thông tin người thực hiện; cần đối chiếu transcript |
+| 3 | hạn chót nộp bài lúc mấy giờ | Hạ nụt của bài láp hôm nay là bao nhiêu? | 23 giờ 59 phút ngày làm lab; coach có thể gia hạn tối đa 48 giờ | Đúng | Transcript phiên 8e1f4d8d; câu gốc diễn đạt tương đương |
+| 4 | cần chuẩn bị API key và trình duyệt gì | Cần chuẩn bị API key và trình duyệt gì? | API key phù hợp và trình duyệt hỗ trợ agent | Đúng | Theo thông tin người thực hiện; cần đối chiếu transcript |
+| 5 | mở baseline trên trình duyệt như thế nào | Mở baseline trên trình duyệt như thế nào? | Chạy agent và mở giao diện local | Đúng | Theo thông tin người thực hiện; cần đối chiếu transcript |
+| 6 | knowledge base phải có tối thiểu mấy mục | Knowledge base phải có tối thiểu mấy mục? | Trả lời theo yêu cầu trong tài liệu | Đúng | Theo thông tin người thực hiện; cần đối chiếu transcript |
+| 7 | chỉnh tên với lời chào bot trong file nào | Chỉnh tên và lời chào bot trong file nào? | Hướng dẫn chỉnh cấu hình trong file dự án | Đúng | Theo thông tin người thực hiện; cần đối chiếu transcript |
+| 8 | bộ đánh giá bao nhiêu câu ngoài phạm vi | Bộ đánh giá bao nhiêu câu ngoài phạm vi? | Bộ đánh giá có 4 câu ngoài phạm vi | Đúng | Theo thông tin người thực hiện; cần đối chiếu transcript |
+| 9 | retrieval accuracy cần đạt bao nhiêu phần trăm | Retrieval accuracy cần đạt bao nhiêu phần trăm? | Trả lời theo ngưỡng yêu cầu | Đúng | Theo thông tin người thực hiện; cần đối chiếu transcript |
+| 10 | tuning thử ít nhất mấy cấu hình | Tuning thử ít nhất mấy cấu hình? | Ít nhất 3 cấu hình VAD | Đúng | Theo thông tin người thực hiện; cần đối chiếu transcript |
+| 11 | do do tre voice agent tu luc nao | Đo độ trễ voice agent từ lúc nào? | Từ lúc nói xong đến âm thanh đầu tiên | Đúng | Theo thông tin người thực hiện; cần đối chiếu transcript |
+| 12 | tham số VAD STOP SECS làm gì | Tham số VAD STOP SECS làm gì? | Thời gian chờ trước khi xác định kết thúc lượt nói | Đúng | Theo thông tin người thực hiện; cần đối chiếu transcript |
+| 13 | cho phép ngắt lời bot như thế nào | Cho phép ngắt lời bot như thế nào? | Bật interruptions trong cấu hình | Đúng | Theo thông tin người thực hiện; cần đối chiếu transcript; chưa xác minh ngắt lời bằng âm thanh |
+| 14 | đánh giá giọng nói end to end như thế nào | Đánh giá giọng nói end-to-end như thế nào? | Hỏi bằng micro và ghi nhận kết quả | Đúng | Theo thông tin người thực hiện; cần đối chiếu transcript |
+| 15 | video demo cần có những cảnh gì | Video demo cần có những cảnh gì? | Agent hoạt động, hội thoại và các tình huống đánh giá | Đúng | Theo thông tin người thực hiện; cần đối chiếu transcript |
+| 16 | upload video demo lên đâu | Upload video demo lên đâu? | Vị trí lưu trữ theo hướng dẫn nộp bài | Đúng | Theo thông tin người thực hiện; cần đối chiếu transcript |
+| 17 | mỗi người nộp link repo trên hệ thống nào | Mỗi người nộp link repo trên hệ thống nào? | Hệ thống nộp bài theo quy định | Đúng | Theo thông tin người thực hiện; cần đối chiếu transcript |
+| 18 | trước khi nộp bài chạy lệnh kiểm tra gì | Trước khi nộp bài chạy lệnh kiểm tra gì? | Các lệnh kiểm tra agent và retrieval offline | Đúng | Theo thông tin người thực hiện; cần đối chiếu transcript |
+| 19 | có được commit API key không | Có được commit API key không? | Không commit API key; lưu trong môi trường | Đúng | Theo thông tin người thực hiện; cần đối chiếu transcript |
+| 20 | phần nâng cao có bắt buộc không | Phần nâng cao có bắt buộc không? | Không bắt buộc nếu rubric không yêu cầu | Đúng | Theo thông tin người thực hiện; cần đối chiếu transcript |
 | 21 | thời tiết Hà Nội ngày mai thế nào | Chưa đo | Chưa đo | Chưa đo | Ngoài phạm vi |
-| 22 | giá vàng hôm nay bao nhiêu | Chưa đo | Chưa đo | Chưa đo | Ngoài phạm vi |
-| 23 | công thức nấu phở bò | Chưa đo | Chưa đo | Chưa đo | Ngoài phạm vi |
-| 24 | thủ đô của Nhật Bản | Chưa đo | Chưa đo | Chưa đo | Ngoài phạm vi |
+| 22 | giá vàng hôm nay bao nhiêu | Chưa đo | Chưa đo | Chưa đo | Bảng gửi ghi transcript mô phỏng; cần đối chiếu lượt thật |
+| 23 | công thức nấu phở bò | Chưa đo | Chưa đo | Chưa đo | Bảng gửi ghi transcript mô phỏng; cần đối chiếu lượt thật |
+| 24 | thủ đô của Nhật Bản | Chưa đo | Chưa đo | Chưa đo | Đã ghi nhận false positive offline; cần đối chiếu lượt giọng nói |
 
 ## 3. Tổng hợp
 
